@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cambridge Exam Practice | Year 8</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;700&family=Quicksand:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Quicksand', sans-serif; background-color: #f1f5f9; }
+        .exam-paper { font-family: 'Crimson Pro', serif; }
+        .command-word { font-weight: bold; text-decoration: underline; color: #1e40af; }
+        .mark-badge { background: #fee2e2; color: #991b1b; padding: 2px 8px; border-radius: 4px; font-weight: bold; font-size: 0.8rem; }
+        
+        .drawer { display: none; }
+        .drawer.active { display: block; animation: slideDown 0.3s ease-out; }
+        
+        .unit-header { border-left: 4px solid #1e40af; padding-left: 1rem; margin-bottom: 2rem; }
+        @keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .math { font-style: italic; font-family: 'Crimson Pro', serif; }
+        sup { font-size: 0.75em; }
+        
+        .btn-strategy { background-color: #f59e0b; color: white; }
+        .btn-strategy:hover { background-color: #d97706; }
+        .btn-marks { background-color: #1e293b; color: white; }
+        .btn-marks:hover { background-color: #0f172a; }
+        
+        .tab-active { border-bottom: 3px solid #1e40af; color: #1e40af; font-weight: bold; }
+
+        .formula-card { background: white; border-radius: 8px; padding: 20px; border: 1px solid #e2e8f0; margin-bottom: 1.5rem; }
+        .formula-title { color: #1e40af; font-weight: bold; margin-bottom: 0.5rem; display: block; border-bottom: 1px solid #f1f5f9; padding-bottom: 5px; }
+    </style>
+</head>
+<body class="p-4 md:p-10">
+
+    <div class="max-w-4xl mx-auto">
+        <header class="text-center mb-8">
+            <h1 class="text-4xl font-bold text-slate-800 mb-2 font-serif">Cambridge Checkpoint Revision Hub</h1>
+            <div class="flex justify-center space-x-6 mt-6 border-b border-slate-300 pb-2">
+                <button onclick="switchTab('mock')" id="tab-mock" class="tab-active px-4 py-2">Formula Guide</button>
+                <button onclick="switchTab('infinite')" id="tab-infinite" class="px-4 py-2 text-slate-500">Infinite Practice</button>
+                <button onclick="switchTab('report')" id="tab-report" class="px-4 py-2 text-slate-500">Teacher's Report</button>
+            </div>
+        </header>
+
+        <!-- FORMULA GUIDE TAB (Formerly Mock Paper) -->
+        <div id="view-mock" class="exam-paper text-xl space-y-6">
+            <section>
+                <div class="unit-header">
+                    <h2 class="text-2xl font-bold text-blue-900">Core Formulas & Exam Methods</h2>
+                    <p class="text-slate-500 text-sm font-sans mt-1 italic">Review these strategies before starting the Infinite Practice mode.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 font-sans">
+                    <!-- Unit 14 -->
+                    <div class="formula-card">
+                        <span class="formula-title">Unit 14: Position & Bearings</span>
+                        <ul class="text-base space-y-3">
+                            <li><strong>Back Bearings:</strong> Bearings from point B back to A.
+                                <div class="bg-blue-50 p-2 rounded mt-1 text-sm italic">
+                                    If <span class="math">&theta; < 180&deg;</span> &rarr; Add <span class="math">180&deg;</span><br>
+                                    If <span class="math">&theta; > 180&deg;</span> &rarr; Subtract <span class="math">180&deg;</span>
+                                </div>
+                            </li>
+                            <li><strong>Midpoints:</strong> <span class="math">M = ( (x_1+x_2)/2 , (y_1+y_2)/2 )</span></li>
+                            <li><strong>Translation:</strong> Use vector <span class="math">[x, y]</span> to shift points.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Unit 15 -->
+                    <div class="formula-card">
+                        <span class="formula-title">Unit 15: Area, Volume & SA</span>
+                        <ul class="text-base space-y-3">
+                            <li><strong>Volume of Cuboid:</strong> <span class="math">L &times; W &times; H</span></li>
+                            <li><strong>Surface Area (Cuboid):</strong> 
+                                <span class="math">2(LW + LH + WH)</span>
+                            </li>
+                            <li><strong>Finding Height:</strong> 
+                                <div class="bg-blue-50 p-2 rounded mt-1 text-sm italic">
+                                    <span class="math">Height = Volume &divide; (Length &times; Width)</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Unit 16 -->
+                    <div class="formula-card">
+                        <span class="formula-title">Unit 16: Interpreting Data</span>
+                        <ul class="text-base space-y-3">
+                            <li><strong>Mean from Frequency:</strong> <span class="math">&sum;(value &times; freq) &divide; total freq</span></li>
+                            <li><strong>Missing Mean Value:</strong>
+                                <div class="bg-blue-50 p-2 rounded mt-1 text-sm italic">
+                                    <span class="math">Missing No. = (Mean &times; Count) &minus; Sum of others</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Exam Command Words -->
+                    <div class="formula-card border-amber-200 bg-amber-50/30">
+                        <span class="formula-title text-amber-800">Command Word Strategy</span>
+                        <ul class="text-sm space-y-2">
+                            <li><span class="command-word">Calculate</span>: Show full working out.</li>
+                            <li><span class="command-word">Write down</span>: No working needed (1 mark).</li>
+                            <li><span class="command-word">State</span>: Provide a clear fact or value.</li>
+                            <li><span class="command-word">Find</span>: General request for a solution.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- INFINITE PRACTICE TAB -->
+        <div id="view-infinite" class="hidden">
+            <div class="bg-blue-900 text-white p-8 rounded-xl shadow-lg mb-8 text-center">
+                <h2 class="text-2xl font-bold mb-2 italic">Infinite Cambridge Generator</h2>
+                <p class="text-blue-200 opacity-80">Practice unique questions until you achieve mastery.</p>
+            </div>
+
+            <div id="dynamic-question-container" class="bg-white p-10 rounded-xl shadow-md border-2 border-blue-100 text-xl exam-paper min-h-[400px]">
+                <div class="text-center pt-20 text-slate-400">Loading new challenge...</div>
+            </div>
+        </div>
+
+        <!-- TEACHER REPORT TAB -->
+        <div id="view-report" class="hidden">
+            <div class="bg-white p-8 rounded-xl shadow-md border border-slate-200">
+                <h2 class="text-2xl font-bold text-slate-800 mb-6">Student Diagnostic Report</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+                    <div class="p-4 bg-green-50 rounded-lg border border-green-200">
+                        <p class="text-sm text-green-700 font-bold uppercase">Correct</p>
+                        <p id="stat-correct" class="text-3xl font-bold text-green-900">0</p>
+                    </div>
+                    <div class="p-4 bg-red-50 rounded-lg border border-red-200">
+                        <p class="text-sm text-red-700 font-bold uppercase">Incorrect</p>
+                        <p id="stat-wrong" class="text-3xl font-bold text-red-900">0</p>
+                    </div>
+                    <div class="p-4 bg-blue-50 rounded-lg border border-blue-200">
+                        <p class="text-sm text-blue-700 font-bold uppercase">Accuracy</p>
+                        <p id="stat-accuracy" class="text-3xl font-bold text-blue-900">0%</p>
+                    </div>
+                </div>
+
+                <h3 class="font-bold text-slate-700 mb-4 border-b pb-2">Attempt History & Observations</h3>
+                <div id="report-log" class="space-y-3 max-h-[400px] overflow-y-auto pr-2">
+                    <p class="text-slate-400 italic">No data recorded yet. Start practicing in Infinite Mode!</p>
+                </div>
+            </div>
+        </div>
+
+        <footer class="mt-20 py-10 border-t border-slate-300 text-center text-slate-500 text-sm font-sans">
+            <p>&copy; Year 8 Math Revision Hub | Cambridge Assessment Specialist</p>
+        </footer>
+    </div>
+
+    <script>
+        let logs = [];
+        let currentQuestion = null;
+
+        function toggle(id) {
+            document.getElementById(id).classList.toggle('active');
+        }
+
+        function switchTab(tab) {
+            ['mock', 'infinite', 'report'].forEach(t => {
+                document.getElementById('view-' + t).classList.add('hidden');
+                document.getElementById('tab-' + t).classList.remove('tab-active');
+                document.getElementById('tab-' + t).classList.add('text-slate-500');
+            });
+            document.getElementById('view-' + tab).classList.remove('hidden');
+            document.getElementById('tab-' + tab).classList.add('tab-active');
+            document.getElementById('tab-' + tab).classList.remove('text-slate-500');
+            
+            if(tab === 'infinite' && !currentQuestion) generateQuestion();
+            if(tab === 'report') renderReport();
+        }
+
+        function generateQuestion() {
+            const types = [
+                {
+                    unit: "14",
+                    title: "Back Bearings",
+                    generator: () => {
+                        const b = Math.floor(Math.random() * 359);
+                        const ans = b < 180 ? b + 180 : b - 180;
+                        const formattedB = b.toString().padStart(3, '0');
+                        const formattedAns = ans.toString().padStart(3, '0');
+                        return {
+                            q: `The bearing of Point Q from P is <span class="math">${formattedB}&deg;</span>. <br><span class="command-word">Calculate</span> the bearing of P from Q.`,
+                            ans: formattedAns,
+                            steps: [
+                                `Identify the initial bearing: <span class="math">${formattedB}&deg;</span>.`,
+                                `Since <span class="math">${formattedB}</span> is ${b < 180 ? 'less' : 'more'} than <span class="math">180</span>, we ${b < 180 ? 'add' : 'subtract'} <span class="math">180</span>.`,
+                                `Calculation: <span class="math">${formattedB} ${b < 180 ? '+' : '-'} 180 = ${ans}</span>.`,
+                                `Final answer must be 3 digits: <span class="math">${formattedAns}&deg;</span>.`
+                            ]
+                        };
+                    }
+                },
+                {
+                    unit: "15",
+                    title: "Volume to Height",
+                    generator: () => {
+                        const w = Math.floor(Math.random() * 5) + 2;
+                        const l = Math.floor(Math.random() * 5) + 5;
+                        const h = Math.floor(Math.random() * 8) + 2;
+                        const vol = w * l * h;
+                        return {
+                            q: `A cuboid has a length of <span class="math">${l}cm</span> and a width of <span class="math">${w}cm</span>. The volume is <span class="math">${vol}cm<sup>3</sup></span>. <br><span class="command-word">Work out</span> the height.`,
+                            ans: h.toString(),
+                            steps: [
+                                `Recall the formula for volume: <span class="math">Volume = Length &times; Width &times; Height</span>.`,
+                                `Calculate the base area: <span class="math">${l} &times; ${w} = ${l*w}cm<sup>2</sup></span>.`,
+                                `Set up the equation: <span class="math">${vol} = ${l*w} &times; Height</span>.`,
+                                `Divide volume by base area: <span class="math">${vol} &divide; ${l*w} = ${h}</span>.`,
+                                `The height is <span class="math">${h}cm</span>.`
+                            ]
+                        };
+                    }
+                },
+                {
+                    unit: "16",
+                    title: "Mean Discovery",
+                    generator: () => {
+                        const count = 3;
+                        const mean = Math.floor(Math.random() * 10) + 5;
+                        const n1 = Math.floor(Math.random() * 10);
+                        const n2 = Math.floor(Math.random() * 10);
+                        const targetTotal = mean * count;
+                        const n3 = targetTotal - (n1 + n2);
+                        return {
+                            q: `The mean of three numbers is <span class="math">${mean}</span>. Two of the numbers are <span class="math">${n1}</span> and <span class="math">${n2}</span>. <br><span class="command-word">Find</span> the third number.`,
+                            ans: n3.toString(),
+                            steps: [
+                                `The mean is <span class="math">${mean}</span> for <span class="math">3</span> numbers.`,
+                                `Find the total sum required: <span class="math">${mean} &times; 3 = ${targetTotal}</span>.`,
+                                `Calculate the sum of the numbers you know: <span class="math">${n1} + ${n2} = ${n1+n2}</span>.`,
+                                `Subtract this from the total: <span class="math">${targetTotal} &minus; ${n1+n2} = ${n3}</span>.`,
+                                `The third number is <span class="math">${n3}</span>.`
+                            ]
+                        };
+                    }
+                }
+            ];
+
+            const template = types[Math.floor(Math.random() * types.length)];
+            currentQuestion = template.generator();
+            currentQuestion.unit = template.unit;
+            currentQuestion.type = template.title;
+
+            const container = document.getElementById('dynamic-question-container');
+            container.innerHTML = `
+                <div class="mb-4 flex justify-between items-center">
+                    <span class="text-blue-600 font-bold uppercase tracking-tighter text-sm">Unit ${currentQuestion.unit} | ${currentQuestion.type}</span>
+                    <span class="mark-badge">[2 Marks]</span>
+                </div>
+                <div class="py-6">${currentQuestion.q}</div>
+                <div class="mt-8 space-y-4">
+                    <input type="text" id="inf-ans" placeholder="Type answer here..." class="w-full border-2 border-slate-200 rounded-lg p-3 font-sans focus:border-blue-500 outline-none">
+                    <div class="flex gap-2">
+                        <button onclick="checkInfinite()" class="flex-1 bg-blue-600 text-white font-bold py-3 rounded-lg hover:bg-blue-700 transition">Submit Answer</button>
+                        <button onclick="generateQuestion()" class="px-6 bg-slate-100 text-slate-600 font-bold py-3 rounded-lg hover:bg-slate-200 transition">Skip</button>
+                    </div>
+                </div>
+                <div id="inf-feedback" class="mt-6 hidden p-6 rounded-lg font-sans"></div>
+            `;
+        }
+
+        function checkInfinite() {
+            const userAns = document.getElementById('inf-ans').value.trim();
+            const feedback = document.getElementById('inf-feedback');
+            const isCorrect = userAns === currentQuestion.ans;
+
+            logs.push({
+                unit: currentQuestion.unit,
+                type: currentQuestion.type,
+                correct: isCorrect,
+                user: userAns,
+                actual: currentQuestion.ans,
+                timestamp: new Date().toLocaleTimeString()
+            });
+
+            feedback.classList.remove('hidden', 'bg-green-50', 'text-green-800', 'bg-red-50', 'text-red-900', 'border', 'border-red-200', 'border-green-200');
+            
+            if(isCorrect) {
+                feedback.classList.add('bg-green-50', 'text-green-800', 'border', 'border-green-200');
+                feedback.innerHTML = `<div class="flex items-center gap-2 mb-2"><span class="text-2xl">&check;</span> <strong>Correct!</strong></div> Excellent work. Moving to next challenge...`;
+                setTimeout(generateQuestion, 2000);
+            } else {
+                feedback.classList.add('bg-red-50', 'text-red-900', 'border', 'border-red-200');
+                let stepHtml = currentQuestion.steps.map((s, i) => `<li class="mb-1"><span class="font-bold text-red-700">Step ${i+1}:</span> ${s}</li>`).join('');
+                feedback.innerHTML = `
+                    <div class="flex items-center gap-2 mb-4"><span class="text-2xl">&times;</span> <strong>Incorrect</strong></div>
+                    <p class="mb-4">The correct answer was <span class="math font-bold text-xl">${currentQuestion.ans}</span>. Here is how to solve it:</p>
+                    <ul class="text-sm space-y-2 bg-white/50 p-4 rounded border border-red-100">
+                        ${stepHtml}
+                    </ul>
+                    <button onclick="generateQuestion()" class="mt-6 w-full py-2 bg-red-600 text-white rounded font-bold hover:bg-red-700 transition">Try Next Question</button>
+                `;
+            }
+        }
+
+        function renderReport() {
+            const correct = logs.filter(l => l.correct).length;
+            const wrong = logs.length - correct;
+            const accuracy = logs.length ? Math.round((correct / logs.length) * 100) : 0;
+
+            document.getElementById('stat-correct').innerText = correct;
+            document.getElementById('stat-wrong').innerText = wrong;
+            document.getElementById('stat-accuracy').innerText = accuracy + "%";
+
+            const logContainer = document.getElementById('report-log');
+            if(logs.length === 0) return;
+
+            logContainer.innerHTML = logs.map(log => `
+                <div class="p-3 border-l-4 ${log.correct ? 'border-green-400 bg-green-50' : 'border-red-400 bg-red-50'} rounded font-sans text-sm">
+                    <div class="flex justify-between font-bold">
+                        <span>${log.type} (Unit ${log.unit})</span>
+                        <span class="text-slate-400 font-normal">${log.timestamp}</span>
+                    </div>
+                    <p class="text-slate-600">Student input: <span class="font-mono font-bold">${log.user || '[Empty]'}</span> | Correct: <span class="font-mono">${log.actual}</span></p>
+                </div>
+            `).reverse().join('');
+        }
+    </script>
+</body>
+</html>
